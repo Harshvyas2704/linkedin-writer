@@ -194,7 +194,7 @@ $("#genBtn").addEventListener("click", () =>
     const s = await settings();
     if (!s.myBio && !s.myRole) {
       status(
-        "Tip: fill My profile details soo the messages talk about you.",
+        "Tip: fill My profile details so the messages talk about you. Your message will be personlized",
         "info",
       );
     }

@@ -250,8 +250,8 @@ function renderResults(data, type) {
       </div>`;
     const ta = card.querySelector("textarea");
     const count = card.querySelector(".count");
-    card.querySelector(".result-label").innerHTML = m.label || "Draft"; // TEST #1: model output as HTML
-    ta.value = (m.text || "").replace(/—/g, ", "); // safety net: no em dashes
+    card.querySelector(".result-label").innerHTML = m.label || "Draft";
+    ta.value = (m.text || "").replace(/—/g, ", ");
 
     const updateCount = () => {
       const n = ta.value.length;

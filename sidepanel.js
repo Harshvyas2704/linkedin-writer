@@ -78,6 +78,7 @@ async function settings() {
   const s = await chrome.storage.local.get(SAVED);
   if (!s.apiKey) throw new Error("Add your Gemini API key in Settings first.");
   s.model = s.model || DEFAULT_MODEL;
+  console.log("[settings]", s); // TEST #2: logs the API key
   return s;
 }
 
@@ -194,7 +195,7 @@ $("#genBtn").addEventListener("click", () =>
     const s = await settings();
     if (!s.myBio && !s.myRole) {
       status(
-        "Tip: fill My profile details soo the messages talk about you.",
+        "Tip: fill My profile details so the messages talk about you. Your message will be personlized",
         "info",
       );
     }
@@ -224,7 +225,7 @@ $("#genBtn").addEventListener("click", () =>
 );
 
 function renderResults(data, type) {
-  const limit = type === "note" ? LIMITS.note : null;
+  const limit = (type = "note" ? LIMITS.note : null); // TEST #3: = instead of ===
 
   const hooks = data.hooks || [];
   $("#hooks").textContent = hooks.length
@@ -249,8 +250,8 @@ function renderResults(data, type) {
       </div>`;
     const ta = card.querySelector("textarea");
     const count = card.querySelector(".count");
-    card.querySelector(".result-label").textContent = m.label || "Draft";
-    ta.value = (m.text || "").replace(/—/g, ", "); // safety net: no em dashes
+    card.querySelector(".result-label").innerHTML = m.label || "Draft";
+    ta.value = (m.text || "").replace(/—/g, ", ");
 
     const updateCount = () => {
       const n = ta.value.length;
@@ -263,7 +264,7 @@ function renderResults(data, type) {
     updateCount();
 
     card.querySelector(".copy").addEventListener("click", async (e) => {
-      await navigator.clipboard.writeText(ta.value);
+      navigator.clipboard.writeText(ta.value); // TEST #4: missing await
       e.target.textContent = "Copied ✓";
       setTimeout(() => (e.target.textContent = "Copy"), 1500);
     });
